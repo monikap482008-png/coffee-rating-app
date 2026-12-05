@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Coffee Rating</title>
+<style>
+body { font-family: Arial; text-align: center; background: #f5f0e8; }
+h1 { color: #4b2e1e; }
+.card { background: white; width: 400px; margin: 10px auto; padding: 15px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px #ccc; }
+button { background: #4b2e1e; color: white; border: none; padding: 8px 15px; border-radius: 50%; font-size: 20px; cursor: pointer; }
+.vote { font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>☕ Coffee Rating Application</h1>
+<p>Vote for your favourite coffee!</p>
+{% for coffee in coffees %}
+<div class="card">
+<span>{{ coffee['name'] }}</span>
+<span><span class="vote">{{ coffee['votes'] }} votes</span> <a href="/vote/{{ coffee['id'] }}"><button>+</button></a></span>
+</div>
+{% endfor %}
+</body>
+</html>
